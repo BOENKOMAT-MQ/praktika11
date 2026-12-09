@@ -1,0 +1,7 @@
+inn;name;email
+1234567890;Иван Иванов;ivan@example.com
+123456789012;Петрова Анна;anna@example.com
+123;Короткий ИНН;short@example.com
+1234567890;Без Email;
+1234567890;Плохой Email;no_at_sign
+1234567890;Дубль ИНН;ivan@example.com

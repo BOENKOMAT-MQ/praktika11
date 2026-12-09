@@ -1,0 +1,37 @@
+digraph ClassDiagram {
+    rankdir=TB;
+    node [shape=record, fontname="Arial"];
+
+    ClientRecord [label="{ClientRecord|{
+        -inn: String\l
+        -name: String\l
+        -email: String\l
+    }}"];
+
+    ClientParser [label="{ClientParser|{
+        |+parse(String, int): ClientRecord\l
+    }}"];
+
+    ClientValidator [label="{ClientValidator|{
+        |+validate(ClientRecord): void\l
+    }}"];
+
+    ClientImporter [label="{ClientImporter|{
+        |+importFromFile(Path): ImportResult\l
+    }}"];
+
+    ImportResult [label="{ImportResult|{
+        -accepted: int\l
+        -rejected: int\l
+        -errors: List<String>\l
+        |+getAccepted(): int\l
+        +getRejected(): int\l
+        +getErrors(): List<String>\l
+    }}"];
+
+    ClientImporter -> ClientParser [label="uses"];
+    ClientImporter -> ClientValidator [label="uses"];
+    ClientImporter -> ClientRecord [label="creates"];
+    ClientImporter -> ImportResult [label="returns"];
+    ClientParser -> ClientRecord [label="creates"];
+    ClientValidator -> ClientRecord [label="validates"];
